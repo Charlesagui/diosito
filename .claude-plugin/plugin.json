@@ -1,1 +1,1 @@
-{ "name": "diosito", "version": "0.2.0", "description": "Un compañero arriba del input que opina con sarcasmo útil al terminar cada turno", "types": "./types/index.d.ts" }
+{ "name": "diosito", "version": "0.3.0", "description": "Un compañero arriba del input que opina, objetivo y crudo, al terminar cada turno", "types": "./types/index.d.ts" }

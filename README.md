@@ -1,10 +1,10 @@
 # Diosito
 
-Un gatito que vive arriba del input de Claude Code y, al terminar cada turno, opina con sarcasmo útil: un riesgo que nadie nombró, algo sin probar, un paso que falta. Si no tiene nada que aportar, se calla.
+Un gatito que vive arriba del input de Claude Code y, al terminar cada turno, opina, objetivo y crudo: una verdad incómoda o, si se le ocurre, una idea que valga la pena. Si no tiene nada que aportar, se calla.
 
 - `/diosito` lo calla o lo despierta.
 - El botón "Cerrar" descarta el comentario.
-- Cada comentario es una llamada corta a Haiku con el último pedido y la respuesta, recortados. Se suma al consumo de la sesión.
+- Cada comentario es una llamada a Sonnet con el último pedido, la respuesta y un resumen de los turnos recientes, todo recortado. Se suma al consumo de la sesión.
 - En la terminal se ve como una carita de texto.
 
 ## Instalación
