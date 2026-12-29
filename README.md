@@ -1,25 +1,47 @@
 # Diosito
 
-Un gatito que vive arriba del input de Claude Code y, al terminar cada turno, opina, objetivo y crudo: una verdad incómoda o, si se le ocurre, una idea que valga la pena. Si no tiene nada que aportar, se calla.
+A kitten that lives above the Claude Code prompt. When a turn ends, he tells you one thing, blunt and objective: an uncomfortable truth, or an idea worth having. If he has nothing useful to add, he stays quiet.
 
-- `/diosito` lo calla o lo despierta.
-- El botón "Cerrar" descarta el comentario.
-- Cada comentario es una llamada a Sonnet con el último pedido, la respuesta y un resumen de los turnos recientes, todo recortado. Se suma al consumo de la sesión.
-- En la terminal se ve como una carita de texto.
+He is asked to answer in the language you write in. In the terminal he is a face made of text.
 
-## Instalación
+*[En español](#en-español)*
 
-En la app de escritorio: **+** al lado del input, **Plugins**, **Add marketplace** con `Charlesagui/escarcha`, y después **Add plugin**.
+## Install
 
-En una sesión de terminal:
+In the desktop app: **+** next to the prompt, **Plugins**, **Add marketplace** with `Charlesagui/escarcha`, then **Add plugin**.
+
+In a terminal session:
 
 ```
 /plugin install diosito --marketplace Charlesagui/escarcha
 ```
 
-Desde una consola:
+From a shell:
 
 ```bash
 claude plugin install diosito --marketplace Charlesagui/escarcha
 ```
 
+## Use
+
+- `/diosito` mutes him or wakes him up, for the current session.
+- **Dismiss** clears the comment.
+
+## What he sends and what it costs
+
+- Each time a turn of the main conversation ends with an answer, and he isn't muted, he makes one call to Claude Sonnet through your own Claude Code session. It counts toward your plan or API usage.
+- That call holds your last request, Claude's answer, and a short summary of up to the last few turns with his own earlier comments. Long texts are cut. If your conversation has sensitive data in it, that excerpt can too.
+- He contacts no other service, and writes nothing to disk himself. The recent turns are kept in memory only.
+- He doesn't read your files, run commands, or change what Claude does.
+
+## En español
+
+Un gatito que vive arriba del input de Claude Code. Al terminar cada turno te dice una sola cosa, objetiva y cruda: una verdad incómoda o una idea que valga la pena. Si no tiene nada que aportar, se calla. Se le pide que opine en el idioma en que le escribís.
+
+- `/diosito` lo calla o lo despierta, en la sesión actual.
+- El botón **Dismiss** descarta el comentario.
+- Cada turno que termina con una respuesta es una llamada a Sonnet desde tu propia sesión, y suma a tu consumo. Lleva tu último pedido, la respuesta y un resumen de los turnos recientes, todo recortado. No usa ningún otro servicio ni guarda nada en disco.
+
+## License
+
+[MIT](LICENSE)

@@ -8,7 +8,7 @@ const BAND = {
 const usage = { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
 const DONE = { answer: 'Listo, sin tests.', durationMs: 5, isAborted: false, turnId: 't', reason: 'answer' } as const
 
-for (const [reply, shown] of [['Sin tests, qué valiente.', true], ['NADA', false]] as const) {
+for (const [reply, shown] of [['Sin tests, qué valiente.', true], ['NADA', false], ['NOTHING', false], ['No tests, valiente.', true]] as const) {
   test(`reply "${reply}" shown: ${shown}`, async ($, on) => {
     const clock = mock.clock(on)
     let asked = ''
@@ -27,11 +27,12 @@ for (const [reply, shown] of [['Sin tests, qué valiente.', true], ['NADA', fals
       expect(row !== undefined && row !== null).toBe(shown)
       if (surface !== 'terminal') {
         const art = await ui.find({ type: 'Svg' })
-        expect((art?.props as { alt?: string }).alt).toBe(shown ? 'Diosito opinando' : 'Diosito mirando')
+        expect((art?.props as { alt?: string }).alt).toBe(shown ? 'Diosito talking' : 'Diosito watching')
       }
       await ui.unmount()
     }
     expect(asked.includes('arreglá el login')).toBe(true)
+    expect(asked.endsWith('en el idioma del pedido:')).toBe(true)
   })
 }
 

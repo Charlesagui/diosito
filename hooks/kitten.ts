@@ -24,14 +24,14 @@ ${mouth}
 
 // One brow up, half a smile: it has something to say.
 export const TALKING = frame(
-  'Diosito opinando',
+  'Diosito talking',
   '<g class="eyes"><circle cx="15.500" cy="25" r="4" fill="#26201b"/><circle cx="32.500" cy="25" r="4" fill="#26201b"/><circle cx="17" cy="23.500" r="1.400" fill="#fff"/><circle cx="34" cy="23.500" r="1.400" fill="#fff"/></g><path d="M29 18.500l7-1.500" stroke="#26201b" stroke-width="1.800"/><path d="M11.500 20.500h7.500" stroke="#26201b" stroke-width="1.800"/>',
   '<path d="M19 35q3 2 5-1q3 4 7-1" fill="none" stroke="#26201b" stroke-width="1.500"/>',
 )
 
 // Lids half down, flat mouth: watching, unconvinced.
 export const WATCHING = frame(
-  'Diosito mirando',
+  'Diosito watching',
   '<g class="eyes"><path d="M11.500 24.500a4 4 0 0 0 8 0zM28.500 24.500a4 4 0 0 0 8 0z" fill="#26201b"/><path d="M11 24.500h9M28 24.500h9" stroke="#26201b" stroke-width="1.800"/></g>',
   '<path d="M20.500 35.500h7" stroke="#26201b" stroke-width="1.500"/>',
 )

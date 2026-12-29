@@ -1,1 +1,12 @@
-{ "name": "diosito", "version": "0.3.0", "description": "Un compañero arriba del input que opina, objetivo y crudo, al terminar cada turno", "types": "./types/index.d.ts" }
+{
+  "name": "diosito",
+  "displayName": "Diosito",
+  "version": "0.4.0",
+  "description": "A kitten above the prompt that gives you one blunt, useful opinion when a turn ends",
+  "author": { "name": "Charlesagui", "url": "https://github.com/Charlesagui" },
+  "homepage": "https://github.com/Charlesagui/escarcha",
+  "repository": "https://github.com/Charlesagui/escarcha",
+  "license": "MIT",
+  "keywords": ["mod", "companion", "feedback", "cat"],
+  "types": "./types/index.d.ts"
+}

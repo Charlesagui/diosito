@@ -1,5 +1,6 @@
 {
   "name": "diosito",
+  "description": "Diosito, a kitten with opinions for Claude Code",
   "owner": { "name": "charlesagui" },
   "plugins": [{ "name": "diosito", "source": "./" }]
 }
