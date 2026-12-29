@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 const BAND = {
-  plugin: 'escarcha',
+  plugin: 'diosito',
   component: 'AbovePrompt',
   props: { hasSurvey: false },
 } as const
@@ -27,7 +27,7 @@ for (const [reply, shown] of [['Sin tests, qué valiente.', true], ['NADA', fals
       expect(row !== undefined && row !== null).toBe(shown)
       if (surface !== 'terminal') {
         const art = await ui.find({ type: 'Svg' })
-        expect((art?.props as { alt?: string }).alt).toBe(shown ? 'Escarcha opinando' : 'Escarcha mirando')
+        expect((art?.props as { alt?: string }).alt).toBe(shown ? 'Diosito opinando' : 'Diosito mirando')
       }
       await ui.unmount()
     }
@@ -42,7 +42,7 @@ test('muted, it asks no model', async ($, on) => {
     calls += 1
     return { value: { isAnswered: true, text: 'x', usage } } as never
   })
-  await $.command.run({ command: 'escarcha', args: '' } as never)
+  await $.command.run({ command: 'diosito', args: '' } as never)
   await $.turn.complete(DONE)
   expect(calls).toBe(0)
 })

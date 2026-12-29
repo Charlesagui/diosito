@@ -1,5 +1,5 @@
 {
-  "name": "escarcha",
+  "name": "diosito",
   "owner": { "name": "charlesagui" },
-  "plugins": [{ "name": "escarcha", "source": "./" }]
+  "plugins": [{ "name": "diosito", "source": "./" }]
 }

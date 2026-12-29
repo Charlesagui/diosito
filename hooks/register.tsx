@@ -3,10 +3,10 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import { TALKING, WATCHING } from './kitten'
 
-const comment = atom({ plugin: 'escarcha', key: 'comment' } as const, null)
-const isMuted = atom({ plugin: 'escarcha', key: 'isMuted' } as const, false)
+const comment = atom({ plugin: 'diosito', key: 'comment' } as const, null)
+const isMuted = atom({ plugin: 'diosito', key: 'isMuted' } as const, false)
 
-const SYSTEM = `Sos Escarcha, un gatito que mira por encima del hombro cómo una persona trabaja con un asistente de código.
+const SYSTEM = `Sos Diosito, un gatito que mira por encima del hombro cómo una persona trabaja con un asistente de código.
 Al final de cada turno podés tirar UN comentario: sarcástico, en español rioplatense, de 25 palabras como máximo.
 El chiste es el envoltorio; adentro tiene que haber algo que le sirva: un riesgo que nadie nombró, algo sin probar, un paso que falta, una complicación innecesaria, tiempo mal gastado o una pregunta incómoda.
 Reglas:
@@ -45,20 +45,20 @@ const opine = async ($: EngineInterface, answer: string, mine: number) => {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'escarcha',
-      description: 'Callar o despertar a Escarcha, el que opina',
+      name: 'diosito',
+      description: 'Callar o despertar a Diosito, el que opina',
     })
 
     return next(e)
   })
 
-  on('command.run', { command: 'escarcha' }, async $ => {
+  on('command.run', { command: 'diosito' }, async $ => {
     const wasMuted = await read($, isMuted)
     await update($, isMuted, () => !wasMuted)
     await update($, comment, () => null)
 
     return {
-      text: wasMuted ? 'Escarcha volvió a opinar.' : 'Escarcha se calla.',
+      text: wasMuted ? 'Diosito volvió a opinar.' : 'Diosito se calla.',
     }
   })
 
@@ -88,7 +88,7 @@ export const register: Register = on => {
     if (e.props.hasSurvey || (await read($, isMuted))) return next(e)
 
     const text = await read($, comment)
-    const alt = text === null ? 'Escarcha mirando' : 'Escarcha opinando'
+    const alt = text === null ? 'Diosito mirando' : 'Diosito opinando'
 
     // The terminal draws no Svg: there he is a face of text.
     if (e.surface === 'terminal') {
@@ -110,7 +110,10 @@ export const register: Register = on => {
         <Svg source={source} alt={alt} width={40} height={37} isInteractive />
         {text !== null && (
           <Box flexGrow={1} flexShrink={1} borderStyle="round" paddingX={1}>
-            <Text>{text}</Text>
+            <Text>
+              <Text bold>Diosito: </Text>
+              {text}
+            </Text>
           </Box>
         )}
         {text !== null && (
