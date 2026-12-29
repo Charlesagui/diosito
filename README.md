@@ -8,18 +8,18 @@ He is asked to answer in the language you write in. In the terminal he is a face
 
 ## Install
 
-In the desktop app: **+** next to the prompt, **Plugins**, **Add marketplace** with `Charlesagui/escarcha`, then **Add plugin**.
+In the desktop app: **+** next to the prompt, **Plugins**, **Add marketplace** with `Charlesagui/diosito`, then **Add plugin**.
 
 In a terminal session:
 
 ```
-/plugin install diosito --marketplace Charlesagui/escarcha
+/plugin install diosito --marketplace Charlesagui/diosito
 ```
 
 From a shell:
 
 ```bash
-claude plugin install diosito --marketplace Charlesagui/escarcha
+claude plugin install diosito --marketplace Charlesagui/diosito
 ```
 
 ## Use

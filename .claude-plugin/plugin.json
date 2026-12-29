@@ -1,11 +1,11 @@
 {
   "name": "diosito",
   "displayName": "Diosito",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "A kitten above the prompt that gives you one blunt, useful opinion when a turn ends",
   "author": { "name": "Charlesagui", "url": "https://github.com/Charlesagui" },
-  "homepage": "https://github.com/Charlesagui/escarcha",
-  "repository": "https://github.com/Charlesagui/escarcha",
+  "homepage": "https://github.com/Charlesagui/diosito",
+  "repository": "https://github.com/Charlesagui/diosito",
   "license": "MIT",
   "keywords": ["mod", "companion", "feedback", "cat"],
   "types": "./types/index.d.ts"
