@@ -34,6 +34,18 @@ claude plugin install diosito --marketplace Charlesagui/diosito
 - He contacts no other service, and writes nothing to disk himself. The recent turns are kept in memory only.
 - He doesn't read your files, run commands, or change what Claude does.
 
+## What each hook does
+
+Claude Code warns on install that a hook may approve or rewrite tool calls. Diosito has no hook on tool calls or permissions. These are all the hooks he has, in [`hooks/register.tsx`](hooks/register.tsx):
+
+| Hook | What it does |
+| --- | --- |
+| `session.start` | Registers the `/diosito` command. |
+| `command.run` | Answers `/diosito` only, to mute or wake him. It doesn't see or change other commands. |
+| `turn.start` | Keeps your request in memory for the comment and clears the previous one. It passes the request on unchanged. |
+| `turn.complete` | Asks Sonnet for the comment, without delaying the turn or changing the answer. |
+| `ui.render` | Draws the kitten, his comment and the Dismiss button above the prompt. |
+
 ## En español
 
 Un gatito que vive arriba del input de Claude Code. Al terminar cada turno te dice una sola cosa, objetiva y cruda: una verdad incómoda o una idea que valga la pena. Si no tiene nada que aportar, se calla. Se le pide que opine en el idioma en que le escribís.
@@ -41,6 +53,8 @@ Un gatito que vive arriba del input de Claude Code. Al terminar cada turno te di
 - `/diosito` lo calla o lo despierta, en la sesión actual.
 - El botón **Dismiss** descarta el comentario.
 - Cada turno que termina con una respuesta es una llamada a Sonnet desde tu propia sesión, y suma a tu consumo. Lleva tu último pedido, la respuesta y un resumen de los turnos recientes, todo recortado. No usa ningún otro servicio ni guarda nada en disco.
+
+Al instalarlo, Claude Code avisa que un hook puede aprobar o reescribir acciones. Diosito no tiene ninguno sobre las acciones ni los permisos: sólo registra y atiende `/diosito`, mira cuándo empieza y termina cada turno, y dibuja el gato.
 
 ## License
 

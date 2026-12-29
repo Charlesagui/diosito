@@ -1,7 +1,7 @@
 {
   "name": "diosito",
   "displayName": "Diosito",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "A kitten above the prompt that gives you one blunt, useful opinion when a turn ends",
   "author": { "name": "Charlesagui", "url": "https://github.com/Charlesagui" },
   "homepage": "https://github.com/Charlesagui/diosito",
